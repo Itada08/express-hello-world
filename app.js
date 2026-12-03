@@ -30,6 +30,11 @@ app.get("/pokemons", (req, res) => {
   ]);
 });
 
+// Desafio 4
+app.post("/series", (req, res) => {
+  res.json(["Ben 10", "Mentalista", "Power Rangers"]);
+});
+
 app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 
 
