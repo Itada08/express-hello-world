@@ -22,6 +22,14 @@ app.get("/tico", (req, res) => {
   res.send("teco");
 });
 
+// Desafio 3
+app.get("/pokemons", (req, res) => {
+  res.json([
+    "Caterpie", "Pidgeotto", "Spearow", "Bulbasaur", "Squirtle",
+    "Krabby", "Primeape", "Muk", "Tauros", "Lapras"
+  ]);
+});
+
 app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 
 
