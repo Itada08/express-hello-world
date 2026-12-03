@@ -17,6 +17,11 @@ app.get("/meunome", (req, res) => {
   res.send("Meu nome é Francisco Sãovesso Faria Itada");
 });
 
+// Desafio 2
+app.get("/tico", (req, res) => {
+  res.send("teco");
+});
+
 app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 
 
