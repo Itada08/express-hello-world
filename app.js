@@ -40,6 +40,18 @@ app.get("/bug", (req, res) => {
   throw new Error("Erro simulado em produção");
 });
 
+// Desafio 6
+app.get("/pokemon/:nome", async (req, res) => {
+  try {
+    const resposta = await fetch(`https://pokeapi.co/api/v2/pokemon/${req.params.nome}`);
+    if (!resposta.ok) return res.status(404).json({ erro: "Pokémon não encontrado" });
+    const dados = await resposta.json();
+    res.json({ nome: dados.name, altura: dados.height, peso: dados.weight });
+  } catch (e) {
+    res.status(500).json({ erro: "Falha ao consultar a API" });
+  }
+});
+
 app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 
 
