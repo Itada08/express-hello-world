@@ -35,6 +35,11 @@ app.post("/series", (req, res) => {
   res.json(["Ben 10", "Mentalista", "Power Rangers"]);
 });
 
+// Desafio 5
+app.get("/bug", (req, res) => {
+  throw new Error("Erro simulado em produção");
+});
+
 app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 
 
